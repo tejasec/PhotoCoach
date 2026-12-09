@@ -1,0 +1,11 @@
+{
+  "name": "photocoach",
+  "version": "1.0.0",
+  "description": "PhotoCoach — AI Personal Photography Coach PWA",
+  "private": true,
+  "type": "module",
+  "scripts": {},
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

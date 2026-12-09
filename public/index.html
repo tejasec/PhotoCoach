@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0C0E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="PhotoCoach — Viewfinder-first AI personal photography coach for composition, lighting, camera angle, and posing. Zero image storage." />
+  <title>PhotoCoach — AI Personal Photography Coach</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Optical Telemetry Bar -->
+    <header class="hud-topbar">
+      <div class="brand-cluster">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+            <path d="M5 9V5H9M19 5H23V9M5 19V23H9M19 23H23V19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="14" cy="14" r="5.5" stroke="#F5A623" stroke-width="1.8"/>
+            <circle cx="14" cy="14" r="1.8" fill="#F5A623"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">PhotoCoach</span>
+          <button type="button" id="statelessBadge" class="stateless-badge" title="View Privacy & Stateless Processing Policy">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>0 Images Stored · Stateless</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="openCompareBtn" class="icon-pill" title="Before / After Comparison">
+          <span class="pill-label">Compare</span>
+          <span id="compareBadgeDot" class="notify-dot hidden" aria-hidden="true"></span>
+        </button>
+        <button type="button" id="openProfileBtn" class="icon-pill" title="Goal, Style & Local Session History">
+          <span id="activeGoalTag" class="pill-label">Solo Portrait</span>
+        </button>
+        <button type="button" id="openEthicsBtn" class="icon-btn" aria-label="Privacy and Ethics Guardrails" title="Privacy & Ethics">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Full-Bleed Viewfinder Stage -->
+    <main class="viewfinder-stage" id="viewfinderStage">
+      <div class="viewfinder-media" id="viewfinderMedia">
+        <video id="video" autoplay playsinline muted></video>
+        <img id="previewImage" class="hidden" alt="Selected scene preview for AI photography coaching" />
+        <canvas id="canvas" class="hidden"></canvas>
+        <canvas id="diffCanvas" class="hidden"></canvas>
+        <canvas id="exportCanvas" class="hidden"></canvas>
+
+        <!-- Aspect Ratio Framing Mask -->
+        <div id="aspectMask" class="aspect-mask" data-ratio="full" aria-hidden="true">
+          <div class="mask-frame" id="maskFrame">
+            <span class="bracket tl"></span>
+            <span class="bracket tr"></span>
+            <span class="bracket bl"></span>
+            <span class="bracket br"></span>
+            <span class="ratio-readout" id="ratioReadout">FULL</span>
+          </div>
+        </div>
+
+        <!-- Rule of Thirds Overlay -->
+        <div id="thirdsOverlay" class="thirds-overlay hidden" aria-hidden="true">
+          <div class="thirds-line v1"></div>
+          <div class="thirds-line v2"></div>
+          <div class="thirds-line h1"></div>
+          <div class="thirds-line h2"></div>
+          <span class="thirds-node n1"></span>
+          <span class="thirds-node n2"></span>
+          <span class="thirds-node n3"></span>
+          <span class="thirds-node n4"></span>
+        </div>
+
+        <!-- Center Crosshair Overlay -->
+        <div id="crosshairOverlay" class="crosshair-overlay hidden" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
+            <circle cx="24" cy="24" r="12" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="24" y1="2" x2="24" y2="16" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="24" y1="32" x2="24" y2="46" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="2" y1="24" x2="16" y2="24" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="32" y1="24" x2="46" y2="24" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="24" cy="24" r="2" fill="#F5A623"/>
+          </svg>
+        </div>
+
+        <!-- Pose Skeleton SVG Overlay -->
+        <div id="poseOverlay" class="pose-overlay hidden" aria-live="off">
+          <svg id="poseSvg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+          <div class="pose-mini-bar">
+            <button type="button" id="prevPoseBtn" class="pose-nav-btn" aria-label="Previous pose template">‹</button>
+            <span id="poseLabel" class="pose-label">Classic Portrait</span>
+            <button type="button" id="nextPoseBtn" class="pose-nav-btn" aria-label="Next pose template">›</button>
+          </div>
+        </div>
+
+        <!-- Mobile Horizon Level Overlay -->
+        <div id="horizonOverlay" class="horizon-overlay hidden" aria-hidden="true">
+          <div class="horizon-gauge">
+            <span class="horizon-wing left"></span>
+            <div class="horizon-bar" id="horizonBar"></div>
+            <span class="horizon-wing right"></span>
+          </div>
+          <span class="horizon-deg" id="horizonDeg">0.0°</span>
+        </div>
+
+        <!-- Luminance / Backlight Meter HUD -->
+        <aside id="luminanceHud" class="luminance-hud hidden" aria-label="Scene exposure and backlight meter">
+          <div class="luma-header">EV</div>
+          <div class="luma-track">
+            <div class="luma-fill" id="lumaFill"></div>
+          </div>
+          <div class="luma-status" id="lumaStatus">Balanced</div>
+        </aside>
+
+        <!-- 3-Second Countdown & Shutter Flash -->
+        <div id="countdownOverlay" class="countdown-overlay hidden" aria-live="assertive">
+          <span id="countdownNumber" class="countdown-number">3</span>
+        </div>
+        <div id="shutterFlash" class="shutter-flash" aria-hidden="true"></div>
+
+        <!-- Standby Overlay before camera or sample is loaded -->
+        <div id="standbyOverlay" class="standby-overlay">
+          <div class="standby-card">
+            <p class="standby-eyebrow">OPTICAL AI COACHING HUD</p>
+            <h1 class="standby-title">Frame with clarity, not guesswork.</h1>
+            <p class="standby-sub">Real-time guidance on composition, lighting, angle, and posing. Zero server storage.</p>
+            <div class="standby-cta-row">
+              <button type="button" id="standbyEnableCamBtn" class="btn-primary">Enable Camera</button>
+              <label class="btn-secondary upload-label" for="photoUploadInput">Upload Photo</label>
+              <input type="file" id="photoUploadInput" accept="image/*" class="sr-only" />
+            </div>
+            <div class="sample-strip">
+              <span class="sample-heading">Or test instantly with a sample scene:</span>
+              <div class="sample-buttons">
+                <button type="button" class="sample-btn" data-sample="/samples/poor-lit-portrait.jpg" data-goal="Solo Portrait">Poorly-Lit Portrait</button>
+                <button type="button" class="sample-btn" data-sample="/samples/tilted-flat-lay.jpg" data-goal="Product / Flat-lay">Tilted Flat-Lay</button>
+                <button type="button" class="sample-btn" data-sample="/samples/cluttered-outdoor.jpg" data-goal="Outdoor / Travel">Cluttered Outdoor</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Live Coaching Cue Pill -->
+      <section class="live-cue-wrapper" aria-live="polite" aria-atomic="true">
+        <div id="liveCuePill" class="live-cue-pill" data-status="idle">
+          <div class="cue-meta-row">
+            <span class="status-badge" id="readinessBadge">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="readinessText">Standby</span>
+            </span>
+            <span class="skill-pill hidden" id="skillTagPill">Framing</span>
+            <span class="gate-status" id="gateStatus"></span>
+          </div>
+          <p id="liveCue" class="live-cue-text">Enable camera, upload a photo, or load a sample scene to start coaching.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Viewfinder Control Dock -->
+    <section class="control-dock" aria-label="Camera and Viewfinder Controls">
+      <div class="overlay-toolbar" role="toolbar" aria-label="Viewfinder guides and tools">
+        <button type="button" id="aspectBtn" class="tool-chip" title="Cycle framing aspect mask">
+          <span class="chip-key">Ratio</span>
+          <span id="aspectBtnVal">Full</span>
+        </button>
+        <button type="button" id="thirdsBtn" class="tool-chip" aria-pressed="false" title="Toggle Rule-of-Thirds grid">Grid</button>
+        <button type="button" id="crosshairBtn" class="tool-chip" aria-pressed="false" title="Toggle center crosshair">Crosshair</button>
+        <button type="button" id="horizonBtn" class="tool-chip" aria-pressed="false" title="Toggle horizon level">Level</button>
+        <button type="button" id="poseBtn" class="tool-chip" aria-pressed="false" title="Toggle pose skeleton overlay">Pose</button>
+        <button type="button" id="timerBtn" class="tool-chip" aria-pressed="false" title="Toggle 3-second countdown timer">3s Timer</button>
+        <button type="button" id="voiceBtn" class="tool-chip" aria-pressed="false" title="Toggle spoken live cues">Voice</button>
+        <button type="button" id="flipCamBtn" class="tool-chip" disabled title="Switch between front and rear camera">Flip Cam</button>
+        <button type="button" id="stopCamBtn" class="tool-chip danger-chip hidden" title="Stop camera stream">Stop Cam</button>
+        <label class="tool-chip upload-chip" for="photoUploadInput" title="Upload an image to analyze">Upload</label>
+        <button type="button" id="quickSampleBtn" class="tool-chip" title="Load a sample practice scene">Samples</button>
+      </div>
+
+      <div class="shutter-row">
+        <button type="button" id="saveBeforeBtn" class="before-btn" disabled title="Save current frame as Before reference">
+          <img id="beforeThumb" class="before-thumb hidden" alt="Saved Before thumbnail" />
+          <span class="before-btn-text" id="saveBeforeText">Save Before</span>
+        </button>
+
+        <button type="button" id="analyzeBtn" class="shutter-btn" disabled aria-label="Analyze Frame">
+          <span class="shutter-outer">
+            <span class="shutter-inner">
+              <span class="shutter-label" id="analyzeBtnLabel">ANALYZE</span>
+            </span>
+          </span>
+        </button>
+
+        <button type="button" id="liveToggleBtn" class="auto-btn" disabled aria-pressed="false" title="Toggle Auto-Coach every 5 seconds with scene-change gating">
+          <span class="auto-dot" aria-hidden="true"></span>
+          <span id="liveToggleLabel">Auto 5s</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Collapsible Bottom Coaching Drawer -->
+    <section id="coachingDrawer" class="coaching-drawer" data-expanded="false" aria-label="Detailed Photography Coaching">
+      <button type="button" id="drawerToggleBtn" class="drawer-handle-btn" aria-expanded="false" aria-controls="drawerBody">
+        <span class="handle-grip" aria-hidden="true"></span>
+        <span class="handle-summary">
+          <span class="handle-title">Coaching Breakdown</span>
+          <span id="drawerPeekHint" class="handle-hint">Tap to expand checklist &amp; principles</span>
+        </span>
+        <span class="handle-chevron" aria-hidden="true">▲</span>
+      </button>
+
+      <div id="drawerBody" class="drawer-body">
+        <!-- 4-Pillar Skill Checklist -->
+        <div class="pillar-strip" aria-label="Photography skill pillars">
+          <div class="pillar-chip" data-pillar="Lighting">
+            <span class="pillar-dot"></span>Lighting
+          </div>
+          <div class="pillar-chip" data-pillar="Composition">
+            <span class="pillar-dot"></span>Framing
+          </div>
+          <div class="pillar-chip" data-pillar="Angle">
+            <span class="pillar-dot"></span>Angle
+          </div>
+          <div class="pillar-chip" data-pillar="Pose">
+            <span class="pillar-dot"></span>Pose
+          </div>
+        </div>
+
+        <!-- Priority Checklist -->
+        <div id="checklistBox" class="insight-card hidden">
+          <h2 class="card-heading">Priority Fixes</h2>
+          <ol id="priorityChecklist" class="priority-list"></ol>
+        </div>
+
+        <!-- Why It Works Principle -->
+        <div id="whyBox" class="insight-card accent-card hidden">
+          <h2 class="card-heading">Why It Works</h2>
+          <p id="whyItWorksText" class="card-body"></p>
+        </div>
+
+        <!-- Improvement Note (Before -> After) -->
+        <div id="improvementBox" class="insight-card ready-card hidden">
+          <h2 class="card-heading">Before → After Progress</h2>
+          <p id="improvementNoteText" class="card-body"></p>
+        </div>
+
+        <!-- Safe DOM Details List -->
+        <div class="insight-card">
+          <h2 class="card-heading">Technical Breakdown</h2>
+          <ul id="detailsList" class="details-list">
+            <li class="details-placeholder">Run an analysis to inspect framing, lighting, angle, and pose cues.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Pre-Camera Privacy Consent Modal -->
+  <div id="consentModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <span class="modal-eyebrow">PRIVACY-FIRST CAMERA SETUP</span>
+        <h2 id="consentTitle" class="modal-title">Welcome to PhotoCoach</h2>
+      </div>
+      <p class="modal-lead">
+        Your personal AI photography coach for framing, lighting, camera angles, and natural posing—right inside your browser.
+      </p>
+
+      <div class="consent-guarantees">
+        <div class="guarantee-item">
+          <span class="g-badge">STATELESS</span>
+          <span>Frames are analyzed on-demand and <strong>never stored</strong> on any server.</span>
+        </div>
+        <div class="guarantee-item">
+          <span class="g-badge">RESPECTFUL</span>
+          <span>Strictly technical craft—<strong>zero attractiveness scoring</strong> or body judgments.</span>
+        </div>
+      </div>
+
+      <div class="setup-grid">
+        <label class="field-group">
+          <span>Photography Goal</span>
+          <select id="goal">
+            <option value="Solo Portrait">Solo Portrait</option>
+            <option value="Group Shot">Group Shot</option>
+            <option value="Product / Flat-lay">Product / Flat-lay</option>
+            <option value="Outdoor / Travel">Outdoor / Travel</option>
+          </select>
+        </label>
+
+        <label class="field-group">
+          <span>Experience Level</span>
+          <select id="level">
+            <option value="Beginner">Beginner (Plain Cues)</option>
+            <option value="Regular">Regular (Technical Terms)</option>
+          </select>
+        </label>
+
+        <label class="field-group full-span">
+          <span>Preferred Style</span>
+          <select id="style">
+            <option value="Natural & Candid">Natural &amp; Candid</option>
+            <option value="Editorial Portrait">Editorial Portrait</option>
+            <option value="Minimal Flat-Lay">Minimal Flat-Lay</option>
+            <option value="Dramatic Golden Hour">Dramatic Golden Hour</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="startCamBtn" class="btn-primary full-width">Allow Camera &amp; Start Coaching</button>
+        <div class="secondary-action-row">
+          <button type="button" id="consentSampleBtn" class="btn-secondary">Try Sample Scene</button>
+          <button type="button" id="consentDismissBtn" class="btn-ghost">Browse HUD First</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Before / After Comparison Modal -->
+  <div id="compareModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+    <div class="modal-sheet wide-sheet">
+      <div class="modal-header row-between">
+        <div>
+          <span class="modal-eyebrow">BEFORE &amp; AFTER STUDIO</span>
+          <h2 id="compareTitle" class="modal-title">Shot Progression</h2>
+        </div>
+        <button type="button" class="close-modal-btn" data-close="compareModal" aria-label="Close comparison">✕</button>
+      </div>
+
+      <div id="compareEmptyState" class="compare-empty">
+        <p>Save a <strong>"Before"</strong> frame first, adjust your framing or lighting using PhotoCoach's cues, then analyze or capture an <strong>"After"</strong> shot to compare side-by-side.</p>
+      </div>
+
+      <div id="compareStageWrap" class="compare-stage-wrap hidden">
+        <div class="compare-viewport" id="compareViewport">
+          <img id="compareAfterImg" class="compare-img" alt="After coached frame" />
+          <div class="compare-before-clip" id="compareBeforeClip">
+            <img id="compareBeforeImg" class="compare-img" alt="Before initial frame" />
+          </div>
+          <div class="compare-divider" id="compareDivider">
+            <span class="compare-handle" aria-hidden="true">⇄</span>
+          </div>
+          <span class="compare-tag tag-before">BEFORE</span>
+          <span class="compare-tag tag-after">AFTER</span>
+          <input type="range" id="compareRange" class="compare-range" min="0" max="100" value="50" aria-label="Drag to compare Before and After shots" />
+        </div>
+
+        <p id="compareImprovementNote" class="compare-note hidden"></p>
+
+        <div class="compare-actions">
+          <button type="button" id="captureAfterBtn" class="btn-secondary">Use Current Frame as After</button>
+          <button type="button" id="downloadCardBtn" class="btn-primary">Download Before/After Card</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Personalization & Local History Modal -->
+  <div id="profileModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+    <div class="modal-sheet">
+      <div class="modal-header row-between">
+        <div>
+          <span class="modal-eyebrow">ON-DEVICE PERSONALIZATION</span>
+          <h2 id="profileTitle" class="modal-title">Session &amp; Preferences</h2>
+        </div>
+        <button type="button" class="close-modal-btn" data-close="profileModal" aria-label="Close profile">✕</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-val" id="statAnalyzed">0</span>
+          <span class="stat-lbl">Frames Coached</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-val" id="statGreat">0</span>
+          <span class="stat-lbl">Great Shots</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-val" id="statTopSkill">—</span>
+          <span class="stat-lbl">Top Focus</span>
+        </div>
+      </div>
+
+      <div class="setup-grid">
+        <label class="field-group">
+          <span>Goal</span>
+          <select id="profileGoal">
+            <option value="Solo Portrait">Solo Portrait</option>
+            <option value="Group Shot">Group Shot</option>
+            <option value="Product / Flat-lay">Product / Flat-lay</option>
+            <option value="Outdoor / Travel">Outdoor / Travel</option>
+          </select>
+        </label>
+        <label class="field-group">
+          <span>Level</span>
+          <select id="profileLevel">
+            <option value="Beginner">Beginner</option>
+            <option value="Regular">Regular</option>
+          </select>
+        </label>
+        <label class="field-group full-span">
+          <span>Preferred Style</span>
+          <select id="profileStyle">
+            <option value="Natural & Candid">Natural &amp; Candid</option>
+            <option value="Editorial Portrait">Editorial Portrait</option>
+            <option value="Minimal Flat-Lay">Minimal Flat-Lay</option>
+            <option value="Dramatic Golden Hour">Dramatic Golden Hour</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="history-section">
+        <div class="row-between">
+          <h3 class="card-heading">Past Coaching Insights</h3>
+          <button type="button" id="clearHistoryBtn" class="btn-danger-sm">Clear Local History</button>
+        </div>
+        <ul id="historyList" class="history-list">
+          <li class="details-placeholder">No local insights recorded yet.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy & Ethics Guardrails Modal -->
+  <div id="ethicsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ethicsTitle">
+    <div class="modal-sheet">
+      <div class="modal-header row-between">
+        <div>
+          <span class="modal-eyebrow">ETHICS &amp; ARCHITECTURE</span>
+          <h2 id="ethicsTitle" class="modal-title">Privacy &amp; Ethics Charter</h2>
+        </div>
+        <button type="button" class="close-modal-btn" data-close="ethicsModal" aria-label="Close privacy drawer">✕</button>
+      </div>
+
+      <div class="ethics-list">
+        <div class="ethics-item">
+          <h3>0 Images Stored · Stateless Backend</h3>
+          <p>Captured JPEG frames are sent ephemerally over HTTPS to <code>/api/coach</code>, forwarded to Gemini for structured JSON coaching, and immediately discarded. Zero databases, zero buckets, zero server logs of image data.</p>
+        </div>
+        <div class="ethics-item">
+          <h3>Zero Attractiveness or Appearance Scoring</h3>
+          <p>PhotoCoach's system prompt strictly forbids rating attractiveness, body shape, skin tone, or facial features. Every cue focuses purely on photographic craft: framing, light direction, camera height, and comfortable posture.</p>
+        </div>
+        <div class="ethics-item">
+          <h3>Local-Only Session Memory</h3>
+          <p>Your goal, style preferences, Before/After thumbnails, and text insights stay inside <code>localStorage</code> on your own device and can be wiped anytime via <strong>Clear Local History</strong>.</p>
+        </div>
+        <div class="ethics-item">
+          <h3>Explicit Consent &amp; Hardware Control</h3>
+          <p>Camera access runs only after your explicit consent and can be terminated instantaneously with <strong>Stop Cam</strong> (<code>track.stop()</code>). Voice readout uses your browser's native speech synthesizer.</p>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="ethicsClearBtn" class="btn-danger-sm">Clear Local History Now</button>
+        <button type="button" class="btn-primary" data-close="ethicsModal">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sample Scene Picker Modal -->
+  <div id="sampleModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sampleTitle">
+    <div class="modal-sheet">
+      <div class="modal-header row-between">
+        <div>
+          <span class="modal-eyebrow">NO-CAMERA TEST BENCH</span>
+          <h2 id="sampleTitle" class="modal-title">Choose a Practice Scene</h2>
+        </div>
+        <button type="button" class="close-modal-btn" data-close="sampleModal" aria-label="Close sample picker">✕</button>
+      </div>
+      <p class="modal-lead">Load a realistic scene into the viewfinder to test AI coaching, lighting meters, overlays, and Before/After comparison without a live camera.</p>
+      <div class="sample-cards-grid">
+        <button type="button" class="sample-card" data-sample="/samples/poor-lit-portrait.jpg" data-goal="Solo Portrait">
+          <img src="/samples/poor-lit-portrait.jpg" alt="Backlit indoor portrait sample" loading="lazy" />
+          <div class="sample-card-info">
+            <strong>Poorly-Lit Portrait</strong>
+            <span>Backlit window · Excess headroom</span>
+          </div>
+        </button>
+        <button type="button" class="sample-card" data-sample="/samples/tilted-flat-lay.jpg" data-goal="Product / Flat-lay">
+          <img src="/samples/tilted-flat-lay.jpg" alt="Tilted cafe flat-lay sample" loading="lazy" />
+          <div class="sample-card-info">
+            <strong>Tilted Flat-Lay</strong>
+            <span>Oblique angle · Harsh shadow</span>
+          </div>
+        </button>
+        <button type="button" class="sample-card" data-sample="/samples/cluttered-outdoor.jpg" data-goal="Outdoor / Travel">
+          <img src="/samples/cluttered-outdoor.jpg" alt="Cluttered street portrait sample" loading="lazy" />
+          <div class="sample-card-info">
+            <strong>Cluttered Outdoor</strong>
+            <span>Background distractions · Tilt</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

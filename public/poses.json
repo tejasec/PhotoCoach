@@ -1,0 +1,112 @@
+[
+  {
+    "id": "pose_0",
+    "name": "Classic Eye-Level Portrait",
+    "category": "Solo Portrait",
+    "cue": "Place eyes on the upper-third line, drop shoulders, angle torso 15°.",
+    "keypoints": [
+      [0.50, 0.25], [0.48, 0.23], [0.52, 0.23], [0.45, 0.25], [0.55, 0.25],
+      [0.38, 0.40], [0.62, 0.42], [0.34, 0.58], [0.66, 0.60], [0.37, 0.74], [0.62, 0.75],
+      [0.42, 0.68], [0.58, 0.69], [0.41, 0.88], [0.59, 0.88], [0.41, 0.99], [0.59, 0.99]
+    ]
+  },
+  {
+    "id": "pose_1",
+    "name": "Three-Quarter Editorial",
+    "category": "Solo Portrait",
+    "cue": "Turn body 35° to the side; keep near shoulder slightly lower than far shoulder.",
+    "keypoints": [
+      [0.48, 0.24], [0.46, 0.22], [0.50, 0.22], [0.43, 0.24], [0.53, 0.25],
+      [0.37, 0.39], [0.58, 0.37], [0.35, 0.56], [0.64, 0.54], [0.41, 0.69], [0.59, 0.66],
+      [0.42, 0.66], [0.55, 0.66], [0.40, 0.85], [0.57, 0.85], [0.39, 0.99], [0.58, 0.99]
+    ]
+  },
+  {
+    "id": "pose_2",
+    "name": "Over-the-Shoulder Look",
+    "category": "Outdoor / Travel",
+    "cue": "Angle back partly to frame, lead with front shoulder, glance back toward lens.",
+    "keypoints": [
+      [0.44, 0.26], [0.42, 0.24], [0.46, 0.24], [0.41, 0.26], [0.48, 0.27],
+      [0.38, 0.40], [0.56, 0.42], [0.33, 0.56], [0.61, 0.58], [0.36, 0.70], [0.57, 0.71],
+      [0.43, 0.67], [0.56, 0.67], [0.42, 0.86], [0.57, 0.86], [0.41, 0.99], [0.58, 0.99]
+    ]
+  },
+  {
+    "id": "pose_3",
+    "name": "Triangle Hip Stance",
+    "category": "Solo Portrait",
+    "cue": "Shift weight onto back hip; rest one hand at waist to open elbow space.",
+    "keypoints": [
+      [0.50, 0.23], [0.48, 0.21], [0.52, 0.21], [0.45, 0.23], [0.55, 0.23],
+      [0.38, 0.38], [0.62, 0.39], [0.27, 0.52], [0.66, 0.56], [0.40, 0.62], [0.63, 0.72],
+      [0.42, 0.65], [0.58, 0.67], [0.39, 0.84], [0.59, 0.85], [0.38, 0.99], [0.60, 0.99]
+    ]
+  },
+  {
+    "id": "pose_4",
+    "name": "Seated Cafe Lean",
+    "category": "Solo Portrait",
+    "cue": "Lean gently forward from the hips; rest forearms lightly for natural poise.",
+    "keypoints": [
+      [0.52, 0.27], [0.50, 0.25], [0.54, 0.25], [0.47, 0.27], [0.56, 0.27],
+      [0.40, 0.42], [0.62, 0.43], [0.35, 0.58], [0.63, 0.59], [0.45, 0.63], [0.54, 0.64],
+      [0.42, 0.71], [0.56, 0.71], [0.36, 0.86], [0.52, 0.86], [0.38, 0.99], [0.54, 0.99]
+    ]
+  },
+  {
+    "id": "pose_5",
+    "name": "Collar / Chin Framing",
+    "category": "Solo Portrait",
+    "cue": "Bring one hand softly near collarbone or jawline with relaxed fingers.",
+    "keypoints": [
+      [0.50, 0.24], [0.48, 0.22], [0.52, 0.22], [0.45, 0.24], [0.55, 0.24],
+      [0.37, 0.39], [0.62, 0.40], [0.31, 0.55], [0.66, 0.58], [0.44, 0.38], [0.62, 0.73],
+      [0.42, 0.68], [0.58, 0.68], [0.41, 0.86], [0.59, 0.86], [0.41, 0.99], [0.59, 0.99]
+    ]
+  },
+  {
+    "id": "pose_6",
+    "name": "Walking Candid Motion",
+    "category": "Outdoor / Travel",
+    "cue": "Place subject on left third walking right; leave open lead room ahead.",
+    "keypoints": [
+      [0.37, 0.25], [0.35, 0.23], [0.39, 0.23], [0.33, 0.25], [0.41, 0.25],
+      [0.29, 0.39], [0.46, 0.38], [0.24, 0.54], [0.53, 0.51], [0.27, 0.66], [0.58, 0.60],
+      [0.32, 0.65], [0.44, 0.65], [0.26, 0.83], [0.50, 0.82], [0.22, 0.98], [0.54, 0.98]
+    ]
+  },
+  {
+    "id": "pose_7",
+    "name": "Relaxed Wall Lean",
+    "category": "Outdoor / Travel",
+    "cue": "Rest one shoulder softly against a clean surface; bend outer knee slightly.",
+    "keypoints": [
+      [0.56, 0.24], [0.54, 0.22], [0.58, 0.22], [0.52, 0.24], [0.60, 0.24],
+      [0.45, 0.38], [0.66, 0.37], [0.41, 0.54], [0.70, 0.52], [0.46, 0.66], [0.66, 0.65],
+      [0.49, 0.65], [0.63, 0.64], [0.43, 0.82], [0.62, 0.84], [0.47, 0.98], [0.62, 0.99]
+    ]
+  },
+  {
+    "id": "pose_8",
+    "name": "Crossed-Arm Casual",
+    "category": "Solo Portrait",
+    "cue": "Keep arms lightly folded, wrists relaxed, and chin slightly forward.",
+    "keypoints": [
+      [0.50, 0.24], [0.48, 0.22], [0.52, 0.22], [0.45, 0.24], [0.55, 0.24],
+      [0.38, 0.39], [0.62, 0.39], [0.33, 0.53], [0.67, 0.53], [0.54, 0.52], [0.45, 0.53],
+      [0.42, 0.67], [0.58, 0.67], [0.41, 0.85], [0.59, 0.85], [0.41, 0.99], [0.59, 0.99]
+    ]
+  },
+  {
+    "id": "pose_9",
+    "name": "Rule-of-Thirds Environmental",
+    "category": "Outdoor / Travel",
+    "cue": "Position subject on right vertical third to showcase background depth.",
+    "keypoints": [
+      [0.66, 0.31], [0.64, 0.29], [0.68, 0.29], [0.62, 0.31], [0.70, 0.31],
+      [0.57, 0.44], [0.75, 0.45], [0.54, 0.59], [0.78, 0.60], [0.57, 0.72], [0.75, 0.73],
+      [0.60, 0.68], [0.72, 0.68], [0.59, 0.85], [0.73, 0.85], [0.59, 0.99], [0.73, 0.99]
+    ]
+  }
+]

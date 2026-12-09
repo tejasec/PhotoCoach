@@ -1,0 +1,60 @@
+{
+  "name": "PhotoCoach — AI Personal Photography Coach",
+  "short_name": "PhotoCoach",
+  "description": "Viewfinder-first AI photography coach for framing, lighting, camera angle, and posing. Zero image storage.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0B0C0E",
+  "theme_color": "#0B0C0E",
+  "categories": ["photography", "photo", "education", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Portrait Coach",
+      "short_name": "Portrait",
+      "description": "Launch PhotoCoach configured for solo portrait coaching",
+      "url": "/?goal=Solo+Portrait",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Flat-Lay Coach",
+      "short_name": "Flat-Lay",
+      "description": "Launch PhotoCoach configured for product or flat-lay photography",
+      "url": "/?goal=Product+%2F+Flat-lay",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Before / After Compare",
+      "short_name": "Compare",
+      "description": "Open the interactive Before/After comparison view",
+      "url": "/?view=compare",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
