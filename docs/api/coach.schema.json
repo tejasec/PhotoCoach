@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PhotoCoach Request and Response Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["imageBase64"],
+  "properties": {
+    "imageBase64": {
+      "type": "string",
+      "pattern": "^data:image/jpeg;base64,[A-Za-z0-9+/]+={0,2}$",
+      "maxLength": 3500000
+    },
+    "beforeImageBase64": {
+      "type": ["string", "null"],
+      "pattern": "^data:image/jpeg;base64,[A-Za-z0-9+/]+={0,2}$",
+      "maxLength": 3500000
+    },
+    "goal": {
+      "type": "string",
+      "enum": ["Solo Portrait", "Group Shot", "Product / Flat-lay", "Outdoor / Travel"]
+    },
+    "level": {
+      "type": "string",
+      "enum": ["Beginner", "Regular"]
+    },
+    "style": {
+      "type": "string",
+      "enum": [
+        "Natural & Candid",
+        "Editorial Portrait",
+        "Minimal Flat-Lay",
+        "Dramatic Golden Hour"
+      ]
+    }
+  }
+}

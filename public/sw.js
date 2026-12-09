@@ -1,9 +1,23 @@
-const CACHE_NAME = "photocoach-shell-v1";
+/**
+ * @module public/sw
+ * Offline app-shell service worker; bypasses /api/* to preserve stateless privacy.
+ */
+
+const CACHE_NAME = "photocoach-shell-v5";
 const SHELL_ASSETS = [
   "/",
   "/index.html",
   "/styles.css",
   "/app.js",
+  "/js/dom.js",
+  "/js/camera.js",
+  "/js/modals.js",
+  "/js/coachClient.js",
+  "/js/state.js",
+  "/js/vision.js",
+  "/js/overlays.js",
+  "/js/compare.js",
+  "/js/render.js",
   "/manifest.json",
   "/poses.json",
   "/icons/favicon.svg",
@@ -11,7 +25,7 @@ const SHELL_ASSETS = [
   "/icons/icon-512.png",
   "/samples/poor-lit-portrait.jpg",
   "/samples/tilted-flat-lay.jpg",
-  "/samples/cluttered-outdoor.jpg"
+  "/samples/cluttered-outdoor.jpg",
 ];
 
 self.addEventListener("install", (event) => {

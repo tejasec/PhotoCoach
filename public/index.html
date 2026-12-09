@@ -6,17 +6,18 @@
   <meta name="theme-color" content="#0B0C0E" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="description" content="PhotoCoach — Viewfinder-first AI personal photography coach for composition, lighting, camera angle, and posing. Zero image storage." />
-  <title>PhotoCoach — AI Personal Photography Coach</title>
+  <meta name="description" content="PhotoCoach: Viewfinder-first AI personal photography coach for composition, lighting, camera angle, and posing. Zero image storage." />
+  <title>PhotoCoach: AI Personal Photography Coach</title>
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/icons/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <div class="app-shell">
     <!-- Top Optical Telemetry Bar -->
     <header class="hud-topbar">
@@ -32,7 +33,7 @@
           <span class="brand-name">PhotoCoach</span>
           <button type="button" id="statelessBadge" class="stateless-badge" title="View Privacy & Stateless Processing Policy">
             <span class="pulse-dot" aria-hidden="true"></span>
-            <span>0 Images Stored · Stateless</span>
+            <span>0 Images Stored<span class="badge-extra"> · Stateless</span></span>
           </button>
         </div>
       </div>
@@ -55,7 +56,7 @@
     </header>
 
     <!-- Full-Bleed Viewfinder Stage -->
-    <main class="viewfinder-stage" id="viewfinderStage">
+    <main class="viewfinder-stage" id="main" tabindex="-1">
       <div class="viewfinder-media" id="viewfinderMedia">
         <video id="video" autoplay playsinline muted></video>
         <img id="previewImage" class="hidden" alt="Selected scene preview for AI photography coaching" />
@@ -136,9 +137,8 @@
         <!-- Standby Overlay before camera or sample is loaded -->
         <div id="standbyOverlay" class="standby-overlay">
           <div class="standby-card">
-            <p class="standby-eyebrow">OPTICAL AI COACHING HUD</p>
             <h1 class="standby-title">Frame with clarity, not guesswork.</h1>
-            <p class="standby-sub">Real-time guidance on composition, lighting, angle, and posing. Zero server storage.</p>
+            <p class="standby-sub">Real-time guidance on composition, lighting, angle, and posing. Nothing is saved on any server.</p>
             <div class="standby-cta-row">
               <button type="button" id="standbyEnableCamBtn" class="btn-primary">Enable Camera</button>
               <label class="btn-secondary upload-label" for="photoUploadInput">Upload Photo</label>
@@ -271,25 +271,30 @@
 
   <!-- Pre-Camera Privacy Consent Modal -->
   <div id="consentModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
-    <div class="modal-sheet">
+    <div class="modal-sheet consent-sheet">
       <div class="modal-header">
-        <span class="modal-eyebrow">PRIVACY-FIRST CAMERA SETUP</span>
         <h2 id="consentTitle" class="modal-title">Welcome to PhotoCoach</h2>
       </div>
       <p class="modal-lead">
-        Your personal AI photography coach for framing, lighting, camera angles, and natural posing—right inside your browser.
+        Real-time tips for framing, lighting, camera angles, and posing right in your browser.
       </p>
 
-      <div class="consent-guarantees">
-        <div class="guarantee-item">
-          <span class="g-badge">STATELESS</span>
-          <span>Frames are analyzed on-demand and <strong>never stored</strong> on any server.</span>
-        </div>
-        <div class="guarantee-item">
-          <span class="g-badge">RESPECTFUL</span>
-          <span>Strictly technical craft—<strong>zero attractiveness scoring</strong> or body judgments.</span>
-        </div>
-      </div>
+      <ul class="consent-guarantees" aria-label="Privacy and feedback principles">
+        <li class="guarantee-item">
+          <svg class="guarantee-icon" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3.5" y="9" width="13" height="8" rx="2"/>
+            <path d="M6.5 9V6.5a3.5 3.5 0 0 1 7 0V9"/>
+          </svg>
+          <span><strong>Private by default:</strong> Your camera frames are processed live and never saved.</span>
+        </li>
+        <li class="guarantee-item">
+          <svg class="guarantee-icon" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="10" cy="10" r="7.5"/>
+            <path d="m7 10.2 2 2 4-4"/>
+          </svg>
+          <span><strong>Helpful feedback only:</strong> Tips focus on framing, light, and posture, never on appearance.</span>
+        </li>
+      </ul>
 
       <div class="setup-grid">
         <label class="field-group">
@@ -305,8 +310,8 @@
         <label class="field-group">
           <span>Experience Level</span>
           <select id="level">
-            <option value="Beginner">Beginner (Plain Cues)</option>
-            <option value="Regular">Regular (Technical Terms)</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Regular">Experienced</option>
           </select>
         </label>
 
@@ -322,10 +327,10 @@
       </div>
 
       <div class="modal-actions">
-        <button type="button" id="startCamBtn" class="btn-primary full-width">Allow Camera &amp; Start Coaching</button>
+        <button type="button" id="startCamBtn" class="btn-primary full-width">Allow Camera &amp; Start</button>
         <div class="secondary-action-row">
-          <button type="button" id="consentSampleBtn" class="btn-secondary">Try Sample Scene</button>
-          <button type="button" id="consentDismissBtn" class="btn-ghost">Browse HUD First</button>
+          <button type="button" id="consentSampleBtn" class="btn-secondary">Try a Sample Photo</button>
+          <button type="button" id="consentDismissBtn" class="btn-secondary">Preview Controls</button>
         </div>
       </div>
     </div>
@@ -336,7 +341,7 @@
     <div class="modal-sheet wide-sheet">
       <div class="modal-header row-between">
         <div>
-          <span class="modal-eyebrow">BEFORE &amp; AFTER STUDIO</span>
+          <span class="modal-eyebrow">Before &amp; After</span>
           <h2 id="compareTitle" class="modal-title">Shot Progression</h2>
         </div>
         <button type="button" class="close-modal-btn" data-close="compareModal" aria-label="Close comparison">✕</button>
@@ -375,7 +380,7 @@
     <div class="modal-sheet">
       <div class="modal-header row-between">
         <div>
-          <span class="modal-eyebrow">ON-DEVICE PERSONALIZATION</span>
+          <span class="modal-eyebrow">Preferences &amp; History</span>
           <h2 id="profileTitle" class="modal-title">Session &amp; Preferences</h2>
         </div>
         <button type="button" class="close-modal-btn" data-close="profileModal" aria-label="Close profile">✕</button>
@@ -391,7 +396,7 @@
           <span class="stat-lbl">Great Shots</span>
         </div>
         <div class="stat-box">
-          <span class="stat-val" id="statTopSkill">—</span>
+          <span class="stat-val" id="statTopSkill">-</span>
           <span class="stat-lbl">Top Focus</span>
         </div>
       </div>
@@ -410,7 +415,7 @@
           <span>Level</span>
           <select id="profileLevel">
             <option value="Beginner">Beginner</option>
-            <option value="Regular">Regular</option>
+            <option value="Regular">Experienced</option>
           </select>
         </label>
         <label class="field-group full-span">
@@ -441,7 +446,7 @@
     <div class="modal-sheet">
       <div class="modal-header row-between">
         <div>
-          <span class="modal-eyebrow">ETHICS &amp; ARCHITECTURE</span>
+          <span class="modal-eyebrow">Privacy &amp; Safety</span>
           <h2 id="ethicsTitle" class="modal-title">Privacy &amp; Ethics Charter</h2>
         </div>
         <button type="button" class="close-modal-btn" data-close="ethicsModal" aria-label="Close privacy drawer">✕</button>
@@ -478,7 +483,7 @@
     <div class="modal-sheet">
       <div class="modal-header row-between">
         <div>
-          <span class="modal-eyebrow">NO-CAMERA TEST BENCH</span>
+          <span class="modal-eyebrow">Practice Scenes</span>
           <h2 id="sampleTitle" class="modal-title">Choose a Practice Scene</h2>
         </div>
         <button type="button" class="close-modal-btn" data-close="sampleModal" aria-label="Close sample picker">✕</button>
@@ -510,6 +515,6 @@
     </div>
   </div>
 
-  <script src="/app.js"></script>
+  <script type="module" src="/app.js"></script>
 </body>
 </html>
